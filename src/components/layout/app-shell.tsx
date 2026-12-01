@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Shield,
   ShieldCheck,
   User,
   Users,
@@ -40,6 +41,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/lic", label: "LIC / Insurance", icon: Shield },
   { href: "/users", label: "Users", icon: Users },
 ];
 
