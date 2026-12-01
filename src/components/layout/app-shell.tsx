@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Building2,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -42,6 +43,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/lic", label: "LIC / Insurance", icon: Shield },
+  { href: "/rent", label: "Rent Properties", icon: Building2 },
   { href: "/users", label: "Users", icon: Users },
 ];
 
