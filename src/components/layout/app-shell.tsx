@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Building2,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -44,6 +45,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/lic", label: "LIC / Insurance", icon: Shield },
   { href: "/rent", label: "Rent Properties", icon: Building2 },
+  { href: "/loans", label: "Loans & EMI", icon: Landmark },
   { href: "/users", label: "Users", icon: Users },
 ];
 
