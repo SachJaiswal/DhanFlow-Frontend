@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PiggyBank,
   Shield,
   ShieldCheck,
   User,
@@ -51,8 +52,16 @@ const NAV_ITEMS = [
     icon: Building2,
   },
   { href: "/loans", label: "Loans & EMI", shortLabel: "Loans", icon: Landmark },
+  {
+    href: "/investments",
+    label: "Investments",
+    shortLabel: "Invest",
+    icon: PiggyBank,
+  },
   { href: "/users", label: "Users", shortLabel: "Users", icon: Users },
 ];
+
+const MOBILE_BOTTOM_ITEMS = NAV_ITEMS.slice(0, 5);
 
 function getInitials(name?: string): string {
   if (!name) return "U";
@@ -318,7 +327,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden"
         >
           <div className="grid h-16 grid-cols-5">
-            {NAV_ITEMS.map((item) => {
+            {MOBILE_BOTTOM_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
               return (
