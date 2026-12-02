@@ -321,7 +321,13 @@ export default function LicPage() {
               <Shield className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{summary.total_policies}</div>
+              {loading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {summary.total_policies}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 {summary.active_policies} active
               </p>
@@ -336,9 +342,13 @@ export default function LicPage() {
               <IndianRupee className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_policy_amount)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_policy_amount)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Combined sum assured
               </p>
@@ -353,9 +363,13 @@ export default function LicPage() {
               <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_paid_all_policies)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_paid_all_policies)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Cumulative premiums paid
               </p>
@@ -370,7 +384,13 @@ export default function LicPage() {
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{dueSoonCount}</div>
+              {loading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {dueSoonCount}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Upcoming or overdue
               </p>
@@ -380,20 +400,20 @@ export default function LicPage() {
 
         {/* Cycle Filter Tabs */}
         <Tabs value={cycleFilter} onValueChange={setCycleFilter}>
-          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
-            <TabsTrigger value="all" className="min-h-[36px]">
+          <TabsList className="flex !h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
+            <TabsTrigger value="all" className="h-9 flex-none px-3">
               All
             </TabsTrigger>
-            <TabsTrigger value="1_month" className="min-h-[36px]">
+            <TabsTrigger value="1_month" className="h-9 flex-none px-3">
               1 Month
             </TabsTrigger>
-            <TabsTrigger value="3_months" className="min-h-[36px]">
+            <TabsTrigger value="3_months" className="h-9 flex-none px-3">
               3 Months
             </TabsTrigger>
-            <TabsTrigger value="6_months" className="min-h-[36px]">
+            <TabsTrigger value="6_months" className="h-9 flex-none px-3">
               6 Months
             </TabsTrigger>
-            <TabsTrigger value="12_months" className="min-h-[36px]">
+            <TabsTrigger value="12_months" className="h-9 flex-none px-3">
               12 Months
             </TabsTrigger>
           </TabsList>

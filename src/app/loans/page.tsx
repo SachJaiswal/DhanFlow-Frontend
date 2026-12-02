@@ -329,8 +329,14 @@ export default function LoansPage() {
               <Landmark className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{summary.total_loans}</div>
-              <p className="mt-1 text-xs text-muted-foreground">
+              {loading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {summary.total_loans}
+                </div>
+              )}
+              <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                 {summary.active_loans} active • Monthly{" "}
                 {formatCurrency(summary.monthly_emi_total)}
               </p>
@@ -345,9 +351,13 @@ export default function LoansPage() {
               <IndianRupee className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_final_amount)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_final_amount)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Combined loan amount
               </p>
@@ -362,9 +372,13 @@ export default function LoansPage() {
               <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                {formatCurrency(summary.total_paid_all_loans)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+                  {formatCurrency(summary.total_paid_all_loans)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Cumulative EMIs paid
               </p>
@@ -379,9 +393,13 @@ export default function LoansPage() {
               <Wallet className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_remaining_amount)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_remaining_amount)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Left to pay off
               </p>
@@ -391,14 +409,14 @@ export default function LoansPage() {
 
         {/* Type Filter Tabs */}
         <Tabs value={typeFilter} onValueChange={setTypeFilter}>
-          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
-            <TabsTrigger value="all" className="min-h-[36px]">
+          <TabsList className="flex !h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
+            <TabsTrigger value="all" className="h-9 flex-none px-3">
               All
             </TabsTrigger>
-            <TabsTrigger value="home_loan" className="min-h-[36px]">
+            <TabsTrigger value="home_loan" className="h-9 flex-none px-3">
               Home Loan
             </TabsTrigger>
-            <TabsTrigger value="emi" className="min-h-[36px]">
+            <TabsTrigger value="emi" className="h-9 flex-none px-3">
               EMI
             </TabsTrigger>
           </TabsList>

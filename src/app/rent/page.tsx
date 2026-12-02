@@ -313,9 +313,13 @@ export default function RentPage() {
               <Building2 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {summary.total_properties}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {summary.total_properties}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 {summary.active_properties} active
               </p>
@@ -330,9 +334,13 @@ export default function RentPage() {
               <IndianRupee className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.monthly_expected_rent)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.monthly_expected_rent)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Expected per month
               </p>
@@ -347,9 +355,13 @@ export default function RentPage() {
               <Wallet className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_deposit_collected)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_deposit_collected)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Total security deposits
               </p>
@@ -364,9 +376,13 @@ export default function RentPage() {
               <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(summary.total_received_all_properties)}
-              </div>
+              {loading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : (
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatCurrency(summary.total_received_all_properties)}
+                </div>
+              )}
               <p className="mt-1 text-xs text-muted-foreground">
                 Cumulative rent collected
               </p>
@@ -376,17 +392,17 @@ export default function RentPage() {
 
         {/* Status Filter Tabs */}
         <Tabs value={statusFilter} onValueChange={setStatusFilter}>
-          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
-            <TabsTrigger value="all" className="min-h-[36px]">
+          <TabsList className="flex !h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
+            <TabsTrigger value="all" className="h-9 flex-none px-3">
               All
             </TabsTrigger>
-            <TabsTrigger value="active" className="min-h-[36px]">
+            <TabsTrigger value="active" className="h-9 flex-none px-3">
               Active
             </TabsTrigger>
-            <TabsTrigger value="vacant" className="min-h-[36px]">
+            <TabsTrigger value="vacant" className="h-9 flex-none px-3">
               Vacant
             </TabsTrigger>
-            <TabsTrigger value="closed" className="min-h-[36px]">
+            <TabsTrigger value="closed" className="h-9 flex-none px-3">
               Closed
             </TabsTrigger>
           </TabsList>

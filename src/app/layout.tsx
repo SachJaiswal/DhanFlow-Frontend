@@ -12,12 +12,18 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   title: "DhanFlow",
   description: "DhanFlow — Smart Money Management Portal",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "DhanFlow",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

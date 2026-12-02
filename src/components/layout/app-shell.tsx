@@ -42,11 +42,16 @@ import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/lic", label: "LIC / Insurance", icon: Shield },
-  { href: "/rent", label: "Rent Properties", icon: Building2 },
-  { href: "/loans", label: "Loans & EMI", icon: Landmark },
-  { href: "/users", label: "Users", icon: Users },
+  { href: "/", label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard },
+  { href: "/lic", label: "LIC / Insurance", shortLabel: "LIC", icon: Shield },
+  {
+    href: "/rent",
+    label: "Rent Properties",
+    shortLabel: "Rent",
+    icon: Building2,
+  },
+  { href: "/loans", label: "Loans & EMI", shortLabel: "Loans", icon: Landmark },
+  { href: "/users", label: "Users", shortLabel: "Users", icon: Users },
 ];
 
 function getInitials(name?: string): string {
@@ -86,13 +91,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isLoading || !isAuthenticated || !user) {
     return (
-      <div className="flex min-h-dvh flex-col bg-muted/20 p-4 sm:p-6">
-        <div className="mx-auto w-full max-w-5xl space-y-4">
-          <Skeleton className="h-14 w-full rounded-xl" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Skeleton className="h-32 rounded-xl" />
-            <Skeleton className="h-32 rounded-xl" />
-            <Skeleton className="h-32 rounded-xl" />
+      <div className="flex min-h-dvh w-full bg-muted/20">
+        <aside className="hidden w-64 shrink-0 flex-col border-r bg-background p-4 md:flex">
+          <Skeleton className="mb-6 h-10 w-full rounded-lg" />
+          <div className="space-y-2">
+            <Skeleton className="h-11 w-full rounded-lg" />
+            <Skeleton className="h-11 w-full rounded-lg" />
+            <Skeleton className="h-11 w-full rounded-lg" />
+            <Skeleton className="h-11 w-full rounded-lg" />
+          </div>
+        </aside>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex h-14 items-center justify-between border-b bg-background px-4 sm:px-6 md:h-16">
+            <Skeleton className="h-6 w-28 rounded-md md:hidden" />
+            <div className="ml-auto flex items-center gap-2">
+              <Skeleton className="h-9 w-9 rounded-full" />
+              <Skeleton className="h-9 w-28 rounded-full" />
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">
+            <Skeleton className="h-9 w-48 rounded-lg" />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Skeleton className="h-28 rounded-xl" />
+              <Skeleton className="h-28 rounded-xl" />
+              <Skeleton className="h-28 rounded-xl" />
+              <Skeleton className="h-28 rounded-xl" />
+            </div>
+            <Skeleton className="h-64 w-full rounded-xl" />
           </div>
         </div>
       </div>
@@ -283,9 +308,42 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Content */}
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4 pb-24 sm:p-6 md:pb-8 lg:p-8">
           {children}
         </main>
+
+        {/* Mobile Bottom Navigation Bar (App-style) */}
+        <nav
+          aria-label="Mobile navigation"
+          className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden"
+        >
+          <div className="grid h-16 grid-cols-5">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                    active
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      "h-5 w-5",
+                      active && "stroke-[2.25]",
+                    )}
+                  />
+                  <span className="truncate">{item.shortLabel}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
       </div>
     </div>
   );
